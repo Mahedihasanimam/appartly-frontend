@@ -18,19 +18,19 @@ import { imageUrl } from "@/redux/api/ApiSlice";
 const Navbar = () => {
 const dispatch=useDispatch()
   const [getProfile,{isLoading}]=useLazyGetProfileQuery()
-const addedToken=localStorage.getItem('token')
-
-const handlesetUser=async()=>{
+const handlesetUser=async(addedToken)=>{
   const user=await getProfile(addedToken)
- 
+
   if(user?.data?.data){
     dispatch(setUser(user?.data?.data))
   }
 }
 
 useEffect(()=>{
+  // localStorage only exists in the browser, so read it after mount
+  const addedToken=localStorage.getItem('token')
   if(addedToken){
-    handlesetUser()
+    handlesetUser(addedToken)
   }
 },[])
 
